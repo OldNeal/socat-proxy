@@ -7,6 +7,8 @@ services:
       - TCP:${REDIS_TARGET_HOST:?Set REDIS_TARGET_HOST}:${REDIS_TARGET_PORT:-6379}
     ports:
       - "${PROXY_BIND_IP:-127.0.0.1}:${REDIS_PROXY_PORT:-16379}:6379"
+    networks:
+      - dokploy-network
 
   postgres-proxy:
     image: alpine/socat:latest
@@ -16,3 +18,9 @@ services:
       - TCP:${POSTGRES_TARGET_HOST:?Set POSTGRES_TARGET_HOST}:${POSTGRES_TARGET_PORT:-5432}
     ports:
       - "${PROXY_BIND_IP:-127.0.0.1}:${POSTGRES_PROXY_PORT:-15432}:5432"
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true
